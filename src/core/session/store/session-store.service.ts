@@ -16,6 +16,7 @@ export class SessionStoreService {
 
     async get(reset = false): Promise<void> {
         if (reset) {
+            if (this.isLoading) return;
             this.items = [];
             this.hasMore = true;
         }
