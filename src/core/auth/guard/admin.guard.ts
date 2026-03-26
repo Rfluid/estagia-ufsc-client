@@ -1,7 +1,6 @@
 import { inject } from "@angular/core";
 import { CanActivateFn, Router } from "@angular/router";
 import { UserStoreService } from "../../user/store/user-store.service";
-import { Role } from "../../user/model/role.model";
 import { RoutePath } from "../../../app/app.routes";
 
 export const adminGuard: CanActivateFn = async () => {
@@ -10,7 +9,7 @@ export const adminGuard: CanActivateFn = async () => {
 
     try {
         await userStore.loadCurrent();
-        const isAdmin = userStore.currentUser?.role === Role.admin;
+        const isAdmin = (userStore.currentUser?.role as string) === "admin";
 
         if (!isAdmin) {
             router.navigate([RoutePath.home]);

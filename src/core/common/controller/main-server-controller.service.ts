@@ -48,7 +48,7 @@ export class MainServerControllerService {
         const baseURL = [this.prefix, ...this.path].join("/");
         return axios.request<T>({
             method,
-            url: `${baseURL}/${url}`,
+            url: url ? `${baseURL}/${url}` : baseURL,
             ...config,
             headers: {
                 Authorization: `Bearer ${token}`,

@@ -1,12 +1,15 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import axios, { AxiosInstance } from "axios";
 import { environment } from "../../../environments/environment";
 import { ServerEndpoints } from "../../common/constant/server-endpoints.enum";
+import { UserStoreService } from "../../user/store/user-store.service";
+import { Role } from "../../user/model/role.model";
 
 @Injectable({
     providedIn: "root",
 })
 export class AuthControllerService {
+    private userStore = inject(UserStoreService);
     private prefix: string;
     private http: AxiosInstance;
 
@@ -64,15 +67,9 @@ export class AuthControllerService {
         ).data;
     }
 
-    /** Decode the JWT payload and return the `role` claim ('student' | 'lab' | null). */
     getRole(): "student" | "lab" | null {
-        try {
-            const token = localStorage.getItem("accessToken");
-            if (!token) return null;
-            const payload = JSON.parse(atob(token.split(".")[1]));
-            return payload.role ?? null;
-        } catch {
-            return null;
-        }
+        const role = this.userStore.currentUser?.role;
+        if (role === Role.student || role === Role.lab) return role;
+        return null;
     }
 }

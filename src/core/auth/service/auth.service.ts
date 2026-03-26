@@ -34,7 +34,7 @@ export class AuthService {
 
     async login(username: string, password: string): Promise<TokenResponse> {
         const response = await this.http.post<TokenResponse>(`${ServerEndpoints.token}`, {
-            username,
+            email: username,
             password,
             grant_type: GrantType.password,
         } as TokenRequest);

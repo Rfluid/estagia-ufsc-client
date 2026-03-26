@@ -26,6 +26,9 @@ export enum RoutePath {
     lab = "lab",
     labProfile = "profile",
     opportunities = "opportunities",
+
+    // Student interest routes
+    labs = "labs",
 }
 
 export const routes: Routes = [
@@ -112,6 +115,23 @@ export const routes: Routes = [
                 m => m.OpportunityFormComponent,
             ),
         canActivate: [labGuard],
+    },
+    // Student interest routes
+    {
+        path: RoutePath.opportunities,
+        loadComponent: () =>
+            import(
+                "./student/student-opportunities/student-opportunities.component"
+            ).then(m => m.StudentOpportunitiesComponent),
+        canActivate: [studentGuard],
+    },
+    {
+        path: RoutePath.labs,
+        loadComponent: () =>
+            import("./student/student-labs/student-labs.component").then(
+                m => m.StudentLabsComponent,
+            ),
+        canActivate: [studentGuard],
     },
     // Default redirect
     {

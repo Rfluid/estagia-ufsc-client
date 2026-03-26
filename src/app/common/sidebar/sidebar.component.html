@@ -22,20 +22,181 @@
 
     <!-- Navigation -->
     <div class="flex-1 overflow-y-auto p-2">
-        @for (item of navItems; track item.route) {
+        <!-- ── Lab nav ─────────────────────────────────────────────────────── -->
+        @if (role === "lab") {
             <a
-                [routerLink]="item.route"
+                [routerLink]="['/', RoutePath.lab, RoutePath.labProfile]"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
                 [ngClass]="{
-                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300': item.active,
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
+                        activePage === RoutePath.labProfile,
                     'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
-                        !item.active,
+                        activePage !== RoutePath.labProfile,
                     'justify-center': collapsed,
                 }"
             >
-                <span class="material-icons-outlined text-xl">{{ item.icon }}</span>
+                <span class="material-icons-outlined text-xl">manage_accounts</span>
                 @if (!collapsed) {
-                    <span>{{ item.label }}</span>
+                    <span i18n>Profile</span>
+                }
+            </a>
+            <a
+                [routerLink]="['/', RoutePath.lab, RoutePath.opportunities]"
+                class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
+                [ngClass]="{
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
+                        activePage === RoutePath.opportunities,
+                    'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
+                        activePage !== RoutePath.opportunities,
+                    'justify-center': collapsed,
+                }"
+            >
+                <span class="material-icons-outlined text-xl">work_outline</span>
+                @if (!collapsed) {
+                    <span i18n>Opportunities</span>
+                }
+            </a>
+        }
+
+        <!-- ── Student nav ────────────────────────────────────────────────── -->
+        @if (role === "student") {
+            <!-- Sessions accordion -->
+            @if (!collapsed) {
+                <div class="mb-1">
+                    <div class="flex items-center gap-1">
+                        <button
+                            class="flex flex-1 items-center justify-between rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
+                            (click)="toggleSessions()"
+                        >
+                            <div class="flex items-center gap-3">
+                                <span class="material-icons-outlined text-xl">chat</span>
+                                <span i18n>Sessions</span>
+                            </div>
+                            <span class="material-icons-outlined text-base">
+                                {{ sessionsExpanded ? "expand_less" : "expand_more" }}
+                            </span>
+                        </button>
+                        <button
+                            class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-blue-600 disabled:opacity-50 dark:hover:bg-slate-700 dark:hover:text-blue-400"
+                            (click)="newSession()"
+                            [disabled]="sessionStore.isLoading"
+                            title="New session"
+                        >
+                            <span class="material-icons-outlined text-xl">add</span>
+                        </button>
+                    </div>
+
+                    @if (sessionsExpanded) {
+                        <div
+                            class="ml-3 mt-1 border-l border-slate-200 pl-2 dark:border-slate-700"
+                        >
+                            @if (sessionStore.isLoading && sessionStore.items.length === 0) {
+                                <div class="flex justify-center py-3">
+                                    <div
+                                        class="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"
+                                    ></div>
+                                </div>
+                            }
+                            @if (!sessionStore.isLoading && sessionStore.items.length === 0) {
+                                <p
+                                    class="px-2 py-2 text-xs text-slate-400 dark:text-slate-500"
+                                    i18n
+                                >
+                                    No sessions yet.
+                                </p>
+                            }
+                            @for (session of sessionStore.items; track session.id) {
+                                <a
+                                    [routerLink]="['/', RoutePath.chat, session.id]"
+                                    class="mb-0.5 flex items-center gap-2 rounded px-2 py-1.5 text-xs text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
+                                >
+                                    <span class="material-icons-outlined text-sm"
+                                        >chat_bubble_outline</span
+                                    >
+                                    <span class="truncate">{{
+                                        session.created_at | date: "MMM d, y"
+                                    }}</span>
+                                </a>
+                            }
+                            @if (sessionStore.hasMore) {
+                                <button
+                                    class="mt-1 w-full rounded px-2 py-1.5 text-xs text-slate-500 transition-colors hover:bg-slate-100 disabled:opacity-60 dark:text-slate-400 dark:hover:bg-slate-700"
+                                    (click)="sessionStore.get()"
+                                    [disabled]="sessionStore.isLoading"
+                                    i18n
+                                >
+                                    @if (sessionStore.isLoading) {
+                                        <div
+                                            class="inline-block h-3 w-3 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
+                                        ></div>
+                                    } @else {
+                                        Load more
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            } @else {
+                <a
+                    [routerLink]="['/', RoutePath.chat]"
+                    class="mb-1 flex items-center justify-center rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
+                >
+                    <span class="material-icons-outlined text-xl">chat</span>
+                </a>
+            }
+
+            <!-- Opportunities -->
+            <a
+                [routerLink]="['/', RoutePath.opportunities]"
+                class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
+                [ngClass]="{
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
+                        activePage === RoutePath.opportunities,
+                    'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
+                        activePage !== RoutePath.opportunities,
+                    'justify-center': collapsed,
+                }"
+            >
+                <span class="material-icons-outlined text-xl">work_outline</span>
+                @if (!collapsed) {
+                    <span i18n>Opportunities</span>
+                }
+            </a>
+
+            <!-- Labs -->
+            <a
+                [routerLink]="['/', RoutePath.labs]"
+                class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
+                [ngClass]="{
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
+                        activePage === RoutePath.labs,
+                    'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
+                        activePage !== RoutePath.labs,
+                    'justify-center': collapsed,
+                }"
+            >
+                <span class="material-icons-outlined text-xl">science</span>
+                @if (!collapsed) {
+                    <span i18n>Labs</span>
+                }
+            </a>
+
+            <!-- Profile -->
+            <a
+                [routerLink]="['/', RoutePath.profile]"
+                class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
+                [ngClass]="{
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
+                        activePage === RoutePath.profile,
+                    'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
+                        activePage !== RoutePath.profile,
+                    'justify-center': collapsed,
+                }"
+            >
+                <span class="material-icons-outlined text-xl">person</span>
+                @if (!collapsed) {
+                    <span i18n>Profile</span>
                 }
             </a>
         }

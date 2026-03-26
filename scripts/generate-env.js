@@ -16,7 +16,8 @@ const envLines = [
     ``,
     `    mainServerUrl: "${process.env.MAIN_SERVER_URL}",`,
     `    mainServerSecurity: ${process.env.MAIN_SERVER_SECURITY == "true"},`,
-    `    agentUrl: "${process.env.AGENT_URL || "http://localhost:8001"}",`,
+    `    agentServerUrl: "${process.env.AGENT_SERVER_URL || "localhost:8001"}",`,
+    `    agentServerSecurity: ${process.env.AGENT_SERVER_SECURITY == "true"},`,
 ];
 
 if (hasEnv("AUTOMATION_SERVER_URL")) {

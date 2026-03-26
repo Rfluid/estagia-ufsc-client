@@ -26,6 +26,10 @@ export class LabControllerService extends MainServerControllerService {
         ).data;
     }
 
+    async getAll(params?: { limit?: number; offset?: number }): Promise<LabFields[]> {
+        return (await this.requestWithoutWorkspace<LabFields[]>("get", "", { params })).data;
+    }
+
     async getById(id: string): Promise<LabFields> {
         return (await this.requestWithoutWorkspace<LabFields>("get", id)).data;
     }

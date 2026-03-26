@@ -3,7 +3,8 @@ export interface EnvironmentConfig {
     isLite: boolean;
     mainServerUrl: string;
     mainServerSecurity: boolean;
-    agentUrl: string;
+    agentServerUrl: string;
+    agentServerSecurity: boolean;
     appTitle: string;
     automationServerUrl?: string;
     automationServerSecurity?: boolean;

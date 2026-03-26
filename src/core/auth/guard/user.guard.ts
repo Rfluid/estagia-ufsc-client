@@ -24,9 +24,7 @@ export const userGuard: CanActivateFn = async (route, state) => {
             return router.createUrlTree([`/${RoutePath.auth}/${RoutePath.login}`]);
         }
 
-        await userStore
-            .getCurrent()
-            .catch(() => router.createUrlTree([`/${RoutePath.auth}/${RoutePath.login}`]));
+        await userStore.getCurrent();
 
         return true;
     } catch {

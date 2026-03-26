@@ -1,12 +1,14 @@
+
 import { EnvironmentConfig } from "./config.model";
 
 export const environment: EnvironmentConfig = {
     env: "production",
     isLite: true,
 
-    mainServerUrl: "undefined",
+    mainServerUrl: "localhost:8080",
     mainServerSecurity: false,
-    agentUrl: "http://localhost:8001",
+    agentServerUrl: "localhost:8001",
+    agentServerSecurity: false,
     appTitle: "EstagIA UFSC",
 
     webSocketBasePingInterval: 30000,
