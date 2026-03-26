@@ -2,7 +2,6 @@ import {
     Component,
     OnInit,
     OnDestroy,
-    AfterViewInit,
     inject,
     ElementRef,
     ViewChild,
@@ -20,34 +19,38 @@ import { SidebarLayoutComponent } from "../../common/sidebar-layout/sidebar-layo
     imports: [CommonModule, RouterModule, SidebarLayoutComponent],
     templateUrl: "./chat-list.component.html",
 })
-export class ChatListComponent implements OnInit, AfterViewInit, OnDestroy {
-    @ViewChild("scrollSentinel") private scrollSentinel!: ElementRef;
+export class ChatListComponent implements OnInit, OnDestroy {
+    private _scrollSentinel: ElementRef | undefined;
+
+    @ViewChild("scrollSentinel")
+    set scrollSentinel(ref: ElementRef | undefined) {
+        this._scrollSentinel = ref;
+        this.observer?.disconnect();
+        if (ref) {
+            this.observer?.observe(ref.nativeElement);
+        }
+    }
 
     sessionStore = inject(SessionStoreService);
     private router = inject(Router);
     readonly RoutePath = RoutePath;
 
-    private observer!: IntersectionObserver;
+    private observer = new IntersectionObserver(
+        entries => {
+            const entry = entries[0];
+            if (
+                entry.isIntersecting &&
+                this.sessionStore.hasMore &&
+                !this.sessionStore.isLoading
+            ) {
+                this.sessionStore.get();
+            }
+        },
+        { threshold: 0.1 },
+    );
 
     ngOnInit(): void {
         this.sessionStore.get(true);
-    }
-
-    ngAfterViewInit(): void {
-        this.observer = new IntersectionObserver(
-            entries => {
-                const entry = entries[0];
-                if (
-                    entry.isIntersecting &&
-                    this.sessionStore.hasMore &&
-                    !this.sessionStore.isLoading
-                ) {
-                    this.sessionStore.get();
-                }
-            },
-            { threshold: 0.1 },
-        );
-        this.observer.observe(this.scrollSentinel.nativeElement);
     }
 
     ngOnDestroy(): void {
