@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject, ElementRef, ViewChild } from "@angular/core";
+import { Component, OnInit, inject, ElementRef, ViewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
@@ -30,7 +30,7 @@ const SUGGESTED_MESSAGES = [
     imports: [CommonModule, FormsModule],
     templateUrl: "./chat.component.html",
 })
-export class ChatComponent implements OnInit, OnDestroy {
+export class ChatComponent implements OnInit {
     @ViewChild("messagesEnd") messagesEnd?: ElementRef;
 
     sessionStore = inject(SessionStoreService);
@@ -49,8 +49,6 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.sessionId = this.route.snapshot.paramMap.get("id") ?? "";
         this.loadSession();
     }
-
-    ngOnDestroy(): void {}
 
     async loadSession(): Promise<void> {
         await this.sessionStore.loadById(this.sessionId);

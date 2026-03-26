@@ -24,7 +24,7 @@ export enum RoutePath {
 
     // Lab routes
     lab = "lab",
-    labProfile = "profile",
+    labProfile = "lab-profile",
     opportunities = "opportunities",
 
     // Student interest routes
@@ -120,9 +120,9 @@ export const routes: Routes = [
     {
         path: RoutePath.opportunities,
         loadComponent: () =>
-            import(
-                "./student/student-opportunities/student-opportunities.component"
-            ).then(m => m.StudentOpportunitiesComponent),
+            import("./student/student-opportunities/student-opportunities.component").then(
+                m => m.StudentOpportunitiesComponent,
+            ),
         canActivate: [studentGuard],
     },
     {

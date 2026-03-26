@@ -8,11 +8,13 @@
             >
                 <div class="mb-4">
                     <label
+                        for="lab-name"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Name</label
                     >
                     <input
+                        id="lab-name"
                         type="text"
                         [(ngModel)]="name"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
@@ -20,11 +22,13 @@
                 </div>
                 <div class="mb-4">
                     <label
+                        for="lab-description"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Description</label
                     >
                     <textarea
+                        id="lab-description"
                         [(ngModel)]="description"
                         rows="4"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
@@ -32,11 +36,13 @@
                 </div>
                 <div class="mb-4">
                     <label
+                        for="lab-website"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Website</label
                     >
                     <input
+                        id="lab-website"
                         type="url"
                         [(ngModel)]="website"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"

@@ -13,11 +13,13 @@
 
                 <div class="mb-4">
                     <label
+                        for="student-name"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Name</label
                     >
                     <input
+                        id="student-name"
                         type="text"
                         [(ngModel)]="name"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
@@ -25,11 +27,13 @@
                 </div>
                 <div class="mb-4">
                     <label
+                        for="student-course"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Course</label
                     >
                     <input
+                        id="student-course"
                         type="text"
                         [(ngModel)]="course"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
@@ -37,11 +41,13 @@
                 </div>
                 <div class="mb-4">
                     <label
+                        for="student-bio"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Bio</label
                     >
                     <textarea
+                        id="student-bio"
                         [(ngModel)]="bio"
                         rows="3"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"

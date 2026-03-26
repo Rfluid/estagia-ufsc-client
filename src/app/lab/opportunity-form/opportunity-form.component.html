@@ -10,11 +10,13 @@
             >
                 <div class="mb-4">
                     <label
+                        for="opp-title"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Title</label
                     >
                     <input
+                        id="opp-title"
                         type="text"
                         [(ngModel)]="title"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
@@ -22,11 +24,13 @@
                 </div>
                 <div class="mb-4">
                     <label
+                        for="opp-description"
                         class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                         i18n
                         >Description</label
                     >
                     <textarea
+                        id="opp-description"
                         [(ngModel)]="description"
                         rows="5"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
