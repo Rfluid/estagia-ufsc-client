@@ -25,9 +25,9 @@
     </div>
 
     <!-- Messages -->
-    <div class="flex-1 overflow-y-auto px-4 py-4">
+    <div #scrollContainer class="flex flex-1 flex-col-reverse overflow-y-auto px-4 py-4">
         <!-- Suggested messages (shown when no messages exist) -->
-        @if (messages.length === 0 && !sessionStore.isLoading) {
+        @if (messages.length === 0 && !messageStore.isLoading) {
             <div class="flex flex-col items-center justify-center pt-8">
                 <div
                     class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg"
@@ -53,7 +53,26 @@
             </div>
         }
 
-        <!-- Message bubbles -->
+        <!-- Error -->
+        @if (errorMessage) {
+            <div
+                class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400"
+            >
+                {{ errorMessage }}
+            </div>
+        }
+
+        <!-- Tool call indicator -->
+        @if (activeToolCall?.active) {
+            <div class="mb-4 flex items-center gap-2 text-xs text-slate-400">
+                <div
+                    class="h-3 w-3 animate-spin rounded-full border border-blue-400 border-t-transparent"
+                ></div>
+                <span i18n>Searching...</span>
+            </div>
+        }
+
+        <!-- Message bubbles (newest first for flex-col-reverse) -->
         @for (msg of messages; track $index) {
             <div
                 class="mb-4 flex"
@@ -100,38 +119,34 @@
                                 style="animation-delay: 300ms"
                             ></span>
                         </span>
-                    } @else {
-                        <span [innerHTML]="msg.content"></span>
+                    } @else if (msg.role === "assistant") {
+                        <div
+                            class="prose prose-sm max-w-none dark:prose-invert"
+                            [innerHTML]="msg.content | markdown"
+                        ></div>
                         @if (msg.isPending) {
                             <span
                                 class="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-blue-400 dark:bg-blue-300"
                             ></span>
                         }
+                    } @else {
+                        {{ msg.content }}
                     }
                 </div>
             </div>
         }
 
-        <!-- Tool call indicator -->
-        @if (activeToolCall?.active) {
-            <div class="mb-4 flex items-center gap-2 text-xs text-slate-400">
+        <!-- Loading indicator for older messages -->
+        @if (messageStore.isLoading && messages.length > 0) {
+            <div class="flex justify-center py-4">
                 <div
-                    class="h-3 w-3 animate-spin rounded-full border border-blue-400 border-t-transparent"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-blue-400 border-t-transparent"
                 ></div>
-                <span i18n>Searching...</span>
             </div>
         }
 
-        <!-- Error -->
-        @if (errorMessage) {
-            <div
-                class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400"
-            >
-                {{ errorMessage }}
-            </div>
-        }
-
-        <div #messagesEnd></div>
+        <!-- Infinite scroll sentinel (at visual top due to flex-col-reverse) -->
+        <div #scrollSentinel class="h-1"></div>
     </div>
 
     <!-- Input area -->
@@ -144,7 +159,7 @@
             <textarea
                 class="max-h-32 min-h-[40px] flex-1 resize-none bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
                 [(ngModel)]="inputText"
-                [disabled]="isSending"
+                [disabled]="isGenerating"
                 placeholder="Message EstagIA..."
                 i18n-placeholder
                 rows="1"
@@ -153,7 +168,7 @@
             <button
                 class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-400"
                 (click)="sendMessage()"
-                [disabled]="isSending || !inputText.trim()"
+                [disabled]="isGenerating || !inputText.trim()"
             >
                 <span class="material-icons-outlined text-sm">send</span>
             </button>
