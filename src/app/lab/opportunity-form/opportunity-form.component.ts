@@ -4,17 +4,19 @@ import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { OpportunityStoreService } from "../../../core/opportunity/store/opportunity-store.service";
 import { RoutePath } from "../../app.routes";
+import { SidebarLayoutComponent } from "../../common/sidebar-layout/sidebar-layout.component";
 
 @Component({
     selector: "app-opportunity-form",
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, SidebarLayoutComponent],
     templateUrl: "./opportunity-form.component.html",
 })
 export class OpportunityFormComponent implements OnInit {
     opportunityStore = inject(OpportunityStoreService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
+    readonly RoutePath = RoutePath;
 
     id: string | null = null;
     title = "";

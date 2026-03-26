@@ -1,14 +1,23 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, inject, ElementRef, ViewChild } from "@angular/core";
+import {
+    Component,
+    OnInit,
+    OnDestroy,
+    AfterViewInit,
+    inject,
+    ElementRef,
+    ViewChild,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router, RouterModule } from "@angular/router";
 import { SessionStoreService } from "../../../core/session/store/session-store.service";
 import { SessionFields } from "../../../core/session/entity/session.entity";
 import { RoutePath } from "../../app.routes";
+import { SidebarLayoutComponent } from "../../common/sidebar-layout/sidebar-layout.component";
 
 @Component({
     selector: "app-chat-list",
     standalone: true,
-    imports: [CommonModule, RouterModule],
+    imports: [CommonModule, RouterModule, SidebarLayoutComponent],
     templateUrl: "./chat-list.component.html",
 })
 export class ChatListComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -28,7 +37,11 @@ export class ChatListComponent implements OnInit, AfterViewInit, OnDestroy {
         this.observer = new IntersectionObserver(
             entries => {
                 const entry = entries[0];
-                if (entry.isIntersecting && this.sessionStore.hasMore && !this.sessionStore.isLoading) {
+                if (
+                    entry.isIntersecting &&
+                    this.sessionStore.hasMore &&
+                    !this.sessionStore.isLoading
+                ) {
                     this.sessionStore.get();
                 }
             },

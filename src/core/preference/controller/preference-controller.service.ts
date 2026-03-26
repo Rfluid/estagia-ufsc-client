@@ -19,9 +19,8 @@ export class PreferenceControllerService extends MainServerControllerService {
     }
 
     async create(payload: CreatePreferenceModel): Promise<PreferenceFields> {
-        return (
-            await this.requestWithoutWorkspace<PreferenceFields>("post", "", { data: payload })
-        ).data;
+        return (await this.requestWithoutWorkspace<PreferenceFields>("post", "", { data: payload }))
+            .data;
     }
 
     async delete(id: string): Promise<void> {

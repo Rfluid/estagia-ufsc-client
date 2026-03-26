@@ -15,9 +15,8 @@ export class OpportunityControllerService extends MainServerControllerService {
     }
 
     async getAll(params?: { limit?: number; offset?: number }): Promise<OpportunityFields[]> {
-        return (
-            await this.requestWithoutWorkspace<OpportunityFields[]>("get", "", { params })
-        ).data;
+        return (await this.requestWithoutWorkspace<OpportunityFields[]>("get", "", { params }))
+            .data;
     }
 
     async getById(id: string): Promise<OpportunityFields> {
@@ -31,9 +30,8 @@ export class OpportunityControllerService extends MainServerControllerService {
     }
 
     async update(id: string, payload: UpdateOpportunityModel): Promise<OpportunityFields> {
-        return (
-            await this.requestWithoutWorkspace<OpportunityFields>("put", id, { data: payload })
-        ).data;
+        return (await this.requestWithoutWorkspace<OpportunityFields>("put", id, { data: payload }))
+            .data;
     }
 
     async delete(id: string): Promise<void> {

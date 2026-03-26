@@ -1,14 +1,21 @@
 <div class="flex h-screen flex-col bg-slate-50 dark:bg-slate-900">
     <!-- Header -->
     <div
-        class="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
-        <a href="/chat"
-            class="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-white">
+        class="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800"
+    >
+        <a
+            href="/chat"
+            class="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-white"
+        >
             <span class="material-icons-outlined text-xl">arrow_back</span>
         </a>
         <div class="flex items-center gap-2">
-            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
-                <span class="material-icons-outlined text-sm text-blue-600 dark:text-blue-400">smart_toy</span>
+            <div
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900"
+            >
+                <span class="material-icons-outlined text-sm text-blue-600 dark:text-blue-400"
+                    >smart_toy</span
+                >
             </div>
             <div>
                 <p class="text-sm font-semibold text-slate-900 dark:text-white" i18n>EstagIA</p>
@@ -21,92 +28,133 @@
     <div class="flex-1 overflow-y-auto px-4 py-4">
         <!-- Suggested messages (shown when no messages exist) -->
         @if (messages.length === 0 && !sessionStore.isLoading) {
-        <div class="flex flex-col items-center justify-center pt-8">
-            <div
-                class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg">
-                <span class="material-icons-outlined text-3xl text-white">school</span>
+            <div class="flex flex-col items-center justify-center pt-8">
+                <div
+                    class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg"
+                >
+                    <span class="material-icons-outlined text-3xl text-white">school</span>
+                </div>
+                <h2 class="mb-1 text-lg font-semibold text-slate-900 dark:text-white" i18n>
+                    Find your internship
+                </h2>
+                <p class="mb-8 text-sm text-slate-500 dark:text-slate-400" i18n>
+                    Ask me anything about internship opportunities.
+                </p>
+                <div class="grid w-full max-w-md gap-2">
+                    @for (suggestion of suggestedMessages; track suggestion) {
+                        <button
+                            class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-600 dark:hover:bg-slate-700"
+                            (click)="sendMessage(suggestion)"
+                        >
+                            {{ suggestion }}
+                        </button>
+                    }
+                </div>
             </div>
-            <h2 class="mb-1 text-lg font-semibold text-slate-900 dark:text-white" i18n>Find your internship</h2>
-            <p class="mb-8 text-sm text-slate-500 dark:text-slate-400" i18n>Ask me anything about internship
-                opportunities.</p>
-            <div class="grid w-full max-w-md gap-2">
-                @for (suggestion of suggestedMessages; track suggestion) {
-                <button
-                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-blue-600 dark:hover:bg-slate-700"
-                    (click)="sendMessage(suggestion)">
-                    {{ suggestion }}
-                </button>
-                }
-            </div>
-        </div>
         }
 
         <!-- Message bubbles -->
         @for (msg of messages; track $index) {
-        <div class="mb-4 flex" [class.justify-end]="msg.role === 'user'"
-            [class.justify-start]="msg.role === 'assistant'">
-            @if (msg.role === 'assistant') {
             <div
-                class="mr-2 mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
-                <span class="material-icons-outlined text-xs text-blue-600 dark:text-blue-400">smart_toy</span>
-            </div>
-            }
-            <div class="max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed"
-                [class.bg-blue-600]="msg.role === 'user'" [class.text-white]="msg.role === 'user'"
-                [class.rounded-br-sm]="msg.role === 'user'" [class.bg-white]="msg.role === 'assistant'"
-                [class.text-slate-800]="msg.role === 'assistant'" [class.dark:bg-slate-800]="msg.role === 'assistant'"
-                [class.dark:text-slate-100]="msg.role === 'assistant'" [class.border]="msg.role === 'assistant'"
-                [class.border-slate-200]="msg.role === 'assistant'"
-                [class.dark:border-slate-700]="msg.role === 'assistant'"
-                [class.rounded-bl-sm]="msg.role === 'assistant'" [class.shadow-sm]="msg.role === 'assistant'">
-                @if (msg.isPending && !msg.content) {
-                <span class="inline-flex gap-1">
-                    <span class="h-2 w-2 animate-bounce rounded-full bg-slate-400" style="animation-delay: 0ms"></span>
-                    <span class="h-2 w-2 animate-bounce rounded-full bg-slate-400"
-                        style="animation-delay: 150ms"></span>
-                    <span class="h-2 w-2 animate-bounce rounded-full bg-slate-400"
-                        style="animation-delay: 300ms"></span>
-                </span>
-                } @else {
-                <span [innerHTML]="msg.content"></span>
-                @if (msg.isPending) {
-                <span class="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-blue-400 dark:bg-blue-300"></span>
+                class="mb-4 flex"
+                [class.justify-end]="msg.role === 'user'"
+                [class.justify-start]="msg.role === 'assistant'"
+            >
+                @if (msg.role === "assistant") {
+                    <div
+                        class="mr-2 mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900"
+                    >
+                        <span
+                            class="material-icons-outlined text-xs text-blue-600 dark:text-blue-400"
+                            >smart_toy</span
+                        >
+                    </div>
                 }
-                }
+                <div
+                    class="max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed"
+                    [class.bg-blue-600]="msg.role === 'user'"
+                    [class.text-white]="msg.role === 'user'"
+                    [class.rounded-br-sm]="msg.role === 'user'"
+                    [class.bg-white]="msg.role === 'assistant'"
+                    [class.text-slate-800]="msg.role === 'assistant'"
+                    [class.dark:bg-slate-800]="msg.role === 'assistant'"
+                    [class.dark:text-slate-100]="msg.role === 'assistant'"
+                    [class.border]="msg.role === 'assistant'"
+                    [class.border-slate-200]="msg.role === 'assistant'"
+                    [class.dark:border-slate-700]="msg.role === 'assistant'"
+                    [class.rounded-bl-sm]="msg.role === 'assistant'"
+                    [class.shadow-sm]="msg.role === 'assistant'"
+                >
+                    @if (msg.isPending && !msg.content) {
+                        <span class="inline-flex gap-1">
+                            <span
+                                class="h-2 w-2 animate-bounce rounded-full bg-slate-400"
+                                style="animation-delay: 0ms"
+                            ></span>
+                            <span
+                                class="h-2 w-2 animate-bounce rounded-full bg-slate-400"
+                                style="animation-delay: 150ms"
+                            ></span>
+                            <span
+                                class="h-2 w-2 animate-bounce rounded-full bg-slate-400"
+                                style="animation-delay: 300ms"
+                            ></span>
+                        </span>
+                    } @else {
+                        <span [innerHTML]="msg.content"></span>
+                        @if (msg.isPending) {
+                            <span
+                                class="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-blue-400 dark:bg-blue-300"
+                            ></span>
+                        }
+                    }
+                </div>
             </div>
-        </div>
         }
 
         <!-- Tool call indicator -->
         @if (activeToolCall?.active) {
-        <div class="mb-4 flex items-center gap-2 text-xs text-slate-400">
-            <div class="h-3 w-3 animate-spin rounded-full border border-blue-400 border-t-transparent"></div>
-            <span i18n>Searching...</span>
-        </div>
+            <div class="mb-4 flex items-center gap-2 text-xs text-slate-400">
+                <div
+                    class="h-3 w-3 animate-spin rounded-full border border-blue-400 border-t-transparent"
+                ></div>
+                <span i18n>Searching...</span>
+            </div>
         }
 
         <!-- Error -->
         @if (errorMessage) {
-        <div
-            class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400">
-            {{ errorMessage }}
-        </div>
+            <div
+                class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400"
+            >
+                {{ errorMessage }}
+            </div>
         }
 
         <div #messagesEnd></div>
     </div>
 
     <!-- Input area -->
-    <div class="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
+    <div
+        class="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800"
+    >
         <div
-            class="flex items-end gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700">
+            class="flex items-end gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700"
+        >
             <textarea
                 class="max-h-32 min-h-[40px] flex-1 resize-none bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
-                [(ngModel)]="inputText" [disabled]="isSending" placeholder="Message EstagIA..." i18n-placeholder
-                rows="1" (keydown.enter)="$event.preventDefault(); sendMessage()"></textarea>
+                [(ngModel)]="inputText"
+                [disabled]="isSending"
+                placeholder="Message EstagIA..."
+                i18n-placeholder
+                rows="1"
+                (keydown.enter)="$event.preventDefault(); sendMessage()"
+            ></textarea>
             <button
                 class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-400"
-                (click)="sendMessage()" [disabled]="isSending || !inputText.trim()">
+                (click)="sendMessage()"
+                [disabled]="isSending || !inputText.trim()"
+            >
                 <span class="material-icons-outlined text-sm">send</span>
             </button>
         </div>

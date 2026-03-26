@@ -1,37 +1,64 @@
-<div class="min-h-screen bg-slate-50 px-4 py-8 dark:bg-slate-900">
-    <div class="mx-auto max-w-2xl">
-        @if (labStore.profile) {
-        <h1 class="mb-2 text-2xl font-bold text-slate-900 dark:text-white">{{ labStore.profile.name }}</h1>
-        <p class="mb-8 text-sm text-slate-500 dark:text-slate-400">{{ labStore.profile.description }}</p>
-        }
-
-        <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                <p class="text-sm text-slate-500 dark:text-slate-400" i18n>Open opportunities</p>
-                <p class="mt-1 text-3xl font-bold text-blue-600 dark:text-blue-400">{{ openCount }}</p>
-            </div>
-            <div
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                <p class="text-sm text-slate-500 dark:text-slate-400" i18n>Total opportunities</p>
-                <p class="mt-1 text-3xl font-bold text-slate-900 dark:text-white">{{ opportunityStore.items.length }}
+<app-sidebar-layout [activePage]="RoutePath.lab">
+    <div class="flex-1 overflow-y-auto px-4 py-8">
+        <div class="mx-auto max-w-2xl">
+            @if (labStore.profile) {
+                <h1 class="mb-2 text-2xl font-bold text-slate-900 dark:text-white">
+                    {{ labStore.profile.name }}
+                </h1>
+                <p class="mb-8 text-sm text-slate-500 dark:text-slate-400">
+                    {{ labStore.profile.description }}
                 </p>
-            </div>
-        </div>
+            }
 
-        <div class="grid gap-3">
-            <a [routerLink]="['/', RoutePath.lab, RoutePath.labProfile]"
-                class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600 dark:hover:bg-slate-700">
-                <span class="material-icons-outlined text-blue-500">manage_accounts</span>
-                <span class="text-sm font-medium text-slate-800 dark:text-slate-200" i18n>Edit lab profile</span>
-                <span class="ml-auto material-icons-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
-            </a>
-            <a [routerLink]="['/', RoutePath.lab, RoutePath.opportunities]"
-                class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600 dark:hover:bg-slate-700">
-                <span class="material-icons-outlined text-blue-500">work_outline</span>
-                <span class="text-sm font-medium text-slate-800 dark:text-slate-200" i18n>Manage opportunities</span>
-                <span class="ml-auto material-icons-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
-            </a>
+            <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div
+                    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+                >
+                    <p class="text-sm text-slate-500 dark:text-slate-400" i18n>
+                        Open opportunities
+                    </p>
+                    <p class="mt-1 text-3xl font-bold text-blue-600 dark:text-blue-400">
+                        {{ openCount }}
+                    </p>
+                </div>
+                <div
+                    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+                >
+                    <p class="text-sm text-slate-500 dark:text-slate-400" i18n>
+                        Total opportunities
+                    </p>
+                    <p class="mt-1 text-3xl font-bold text-slate-900 dark:text-white">
+                        {{ opportunityStore.items.length }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid gap-3">
+                <a
+                    [routerLink]="['/', RoutePath.lab, RoutePath.labProfile]"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600 dark:hover:bg-slate-700"
+                >
+                    <span class="material-icons-outlined text-blue-500">manage_accounts</span>
+                    <span class="text-sm font-medium text-slate-800 dark:text-slate-200" i18n
+                        >Edit lab profile</span
+                    >
+                    <span class="material-icons-outlined ml-auto text-slate-300 dark:text-slate-600"
+                        >chevron_right</span
+                    >
+                </a>
+                <a
+                    [routerLink]="['/', RoutePath.lab, RoutePath.opportunities]"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600 dark:hover:bg-slate-700"
+                >
+                    <span class="material-icons-outlined text-blue-500">work_outline</span>
+                    <span class="text-sm font-medium text-slate-800 dark:text-slate-200" i18n
+                        >Manage opportunities</span
+                    >
+                    <span class="material-icons-outlined ml-auto text-slate-300 dark:text-slate-600"
+                        >chevron_right</span
+                    >
+                </a>
+            </div>
         </div>
     </div>
-</div>
+</app-sidebar-layout>

@@ -8,7 +8,7 @@
         class="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-700"
     >
         @if (!collapsed) {
-            <span class="text-lg font-bold text-slate-900 dark:text-white" i18n>App</span>
+            <span class="text-lg font-bold text-slate-900 dark:text-white">EstagIA</span>
         }
         <button
             class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
@@ -27,11 +27,10 @@
                 [routerLink]="item.route"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
                 [ngClass]="{
-                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300':
-                        item.active,
+                    'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300': item.active,
                     'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700':
                         !item.active,
-                    'justify-center': collapsed
+                    'justify-center': collapsed,
                 }"
             >
                 <span class="material-icons-outlined text-xl">{{ item.icon }}</span>

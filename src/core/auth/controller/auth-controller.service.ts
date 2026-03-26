@@ -23,7 +23,12 @@ export class AuthControllerService {
         password: string;
         role: "student" | "lab";
     }): Promise<{ message: string; user_id: string }> {
-        return (await this.http.post<{ message: string; user_id: string }>(ServerEndpoints.register, data)).data;
+        return (
+            await this.http.post<{ message: string; user_id: string }>(
+                ServerEndpoints.register,
+                data,
+            )
+        ).data;
     }
 
     async verifyEmail(token: string): Promise<{ message: string }> {

@@ -14,9 +14,7 @@ export class SessionControllerService extends MainServerControllerService {
     }
 
     async getAll(params?: { limit?: number; offset?: number }): Promise<SessionFields[]> {
-        return (
-            await this.requestWithoutWorkspace<SessionFields[]>("get", "", { params })
-        ).data;
+        return (await this.requestWithoutWorkspace<SessionFields[]>("get", "", { params })).data;
     }
 
     async create(): Promise<SessionFields> {

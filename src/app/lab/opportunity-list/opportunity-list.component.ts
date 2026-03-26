@@ -1,14 +1,23 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, inject, ElementRef, ViewChild } from "@angular/core";
+import {
+    Component,
+    OnInit,
+    OnDestroy,
+    AfterViewInit,
+    inject,
+    ElementRef,
+    ViewChild,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { OpportunityStoreService } from "../../../core/opportunity/store/opportunity-store.service";
 import { OpportunityFields } from "../../../core/opportunity/entity/opportunity.entity";
 import { RoutePath } from "../../app.routes";
+import { SidebarLayoutComponent } from "../../common/sidebar-layout/sidebar-layout.component";
 
 @Component({
     selector: "app-opportunity-list",
     standalone: true,
-    imports: [CommonModule, RouterModule],
+    imports: [CommonModule, RouterModule, SidebarLayoutComponent],
     templateUrl: "./opportunity-list.component.html",
 })
 export class OpportunityListComponent implements OnInit, AfterViewInit, OnDestroy {

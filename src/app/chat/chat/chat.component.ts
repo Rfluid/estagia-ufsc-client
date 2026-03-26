@@ -50,7 +50,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.loadSession();
     }
 
-    ngOnDestroy(): void { }
+    ngOnDestroy(): void {}
 
     async loadSession(): Promise<void> {
         await this.sessionStore.loadById(this.sessionId);

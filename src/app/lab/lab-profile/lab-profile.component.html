@@ -1,31 +1,66 @@
-<div class="min-h-screen bg-slate-50 px-4 py-8 dark:bg-slate-900">
-    <div class="mx-auto max-w-lg">
-        <h1 class="mb-6 text-2xl font-bold text-slate-900 dark:text-white" i18n>Lab Profile</h1>
+<app-sidebar-layout [activePage]="RoutePath.labProfile">
+    <div class="flex-1 overflow-y-auto px-4 py-8">
+        <div class="mx-auto max-w-lg">
+            <h1 class="mb-6 text-2xl font-bold text-slate-900 dark:text-white" i18n>Lab Profile</h1>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-            <div class="mb-4">
-                <label class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300" i18n>Name</label>
-                <input type="text" [(ngModel)]="name"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white" />
-            </div>
-            <div class="mb-4">
-                <label class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
-                    i18n>Description</label>
-                <textarea [(ngModel)]="description" rows="4"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"></textarea>
-            </div>
-            <div class="mb-4">
-                <label class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300" i18n>Website</label>
-                <input type="url" [(ngModel)]="website"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white" />
-            </div>
+            <div
+                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+            >
+                <div class="mb-4">
+                    <label
+                        class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                        i18n
+                        >Name</label
+                    >
+                    <input
+                        type="text"
+                        [(ngModel)]="name"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    />
+                </div>
+                <div class="mb-4">
+                    <label
+                        class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                        i18n
+                        >Description</label
+                    >
+                    <textarea
+                        [(ngModel)]="description"
+                        rows="4"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    ></textarea>
+                </div>
+                <div class="mb-4">
+                    <label
+                        class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                        i18n
+                        >Website</label
+                    >
+                    <input
+                        type="url"
+                        [(ngModel)]="website"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    />
+                </div>
 
-            @if (successMessage) { <p class="mb-3 text-sm text-green-600 dark:text-green-400">{{ successMessage }}</p> }
-            @if (errorMessage) { <p class="mb-3 text-sm text-red-600 dark:text-red-400">{{ errorMessage }}</p> }
+                @if (successMessage) {
+                    <p class="mb-3 text-sm text-green-600 dark:text-green-400">
+                        {{ successMessage }}
+                    </p>
+                }
+                @if (errorMessage) {
+                    <p class="mb-3 text-sm text-red-600 dark:text-red-400">{{ errorMessage }}</p>
+                }
 
-            <button
-                class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
-                (click)="save()" [disabled]="labStore.isLoading" i18n>Save changes</button>
+                <button
+                    class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
+                    (click)="save()"
+                    [disabled]="labStore.isLoading"
+                    i18n
+                >
+                    Save changes
+                </button>
+            </div>
         </div>
     </div>
-</div>
+</app-sidebar-layout>

@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { RoutePath } from "../../app.routes";
 import { UserStoreService } from "../../../core/user/store/user-store.service";
 import { AuthService } from "../../../core/auth/service/auth.service";
+import { AuthControllerService } from "../../../core/auth/controller/auth-controller.service";
 
 interface NavItem {
     label: string;
@@ -20,26 +21,54 @@ interface NavItem {
     standalone: true,
 })
 export class SidebarComponent {
-    @Input() activePage!: RoutePath;
+    @Input() activePage!: string;
 
     private userStore = inject(UserStoreService);
     private authService = inject(AuthService);
+    private authController = inject(AuthControllerService);
 
     collapsed = false;
 
+    get role(): "student" | "lab" | null {
+        return this.authController.getRole();
+    }
+
     get navItems(): NavItem[] {
+        if (this.role === "lab") {
+            return [
+                {
+                    label: "Dashboard",
+                    icon: "dashboard",
+                    route: `/${RoutePath.lab}`,
+                    active: this.activePage === RoutePath.lab,
+                },
+                {
+                    label: "Profile",
+                    icon: "manage_accounts",
+                    route: `/${RoutePath.lab}/${RoutePath.labProfile}`,
+                    active: this.activePage === RoutePath.labProfile,
+                },
+                {
+                    label: "Opportunities",
+                    icon: "work_outline",
+                    route: `/${RoutePath.lab}/${RoutePath.opportunities}`,
+                    active: this.activePage === RoutePath.opportunities,
+                },
+            ];
+        }
+        // default: student
         return [
             {
-                label: "Home",
-                icon: "home",
-                route: `/${RoutePath.home}`,
-                active: this.activePage === RoutePath.home,
+                label: "Chat",
+                icon: "chat",
+                route: `/${RoutePath.chat}`,
+                active: this.activePage === RoutePath.chat,
             },
             {
-                label: "Account",
+                label: "Profile",
                 icon: "person",
-                route: `/${RoutePath.account}`,
-                active: this.activePage === RoutePath.account,
+                route: `/${RoutePath.profile}`,
+                active: this.activePage === RoutePath.profile,
             },
         ];
     }

@@ -65,8 +65,7 @@ export const routes: Routes = [
     },
     {
         path: `${RoutePath.chat}/:id`,
-        loadComponent: () =>
-            import("./chat/chat/chat.component").then(m => m.ChatComponent),
+        loadComponent: () => import("./chat/chat/chat.component").then(m => m.ChatComponent),
         canActivate: [studentGuard],
     },
     {
@@ -79,7 +78,9 @@ export const routes: Routes = [
     {
         path: RoutePath.lab,
         loadComponent: () =>
-            import("./lab/lab-dashboard/lab-dashboard.component").then(m => m.LabDashboardComponent),
+            import("./lab/lab-dashboard/lab-dashboard.component").then(
+                m => m.LabDashboardComponent,
+            ),
         canActivate: [labGuard],
     },
     {

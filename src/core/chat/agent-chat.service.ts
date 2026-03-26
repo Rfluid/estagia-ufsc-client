@@ -24,22 +24,16 @@ export class AgentChatService {
      * Uses fetch() + ReadableStream instead of EventSource because EventSource
      * does not support POST requests or custom Authorization headers.
      */
-    async *sendMessage(
-        sessionId: string,
-        message: string,
-    ): AsyncGenerator<AgentEvent> {
+    async *sendMessage(sessionId: string, message: string): AsyncGenerator<AgentEvent> {
         const token = this.auth.getToken();
-        const response = await fetch(
-            `${environment.agentUrl}/chat/${sessionId}/stream`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify({ message }),
+        const response = await fetch(`${environment.agentUrl}/chat/${sessionId}/stream`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
             },
-        );
+            body: JSON.stringify({ message }),
+        });
 
         if (!response.ok || !response.body) {
             throw new Error(`Agent stream error: ${response.status}`);

@@ -3,7 +3,9 @@
         <h1 class="mb-6 text-2xl font-bold text-slate-900 dark:text-white" i18n>Home</h1>
 
         <!-- Example: Component => Store => Controller pattern demo -->
-        <div class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
+        <div
+            class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800"
+        >
             <h2 class="mb-4 text-lg font-semibold text-slate-900 dark:text-white" i18n>
                 Example Items
             </h2>
@@ -24,9 +26,7 @@
             }
 
             @for (item of exampleStore.items; track item.id) {
-                <div
-                    class="mb-2 rounded-lg border border-slate-100 p-4 dark:border-slate-600"
-                >
+                <div class="mb-2 rounded-lg border border-slate-100 p-4 dark:border-slate-600">
                     <div class="flex items-center justify-between">
                         <h3 class="font-medium text-slate-900 dark:text-white">
                             {{ item.title }}

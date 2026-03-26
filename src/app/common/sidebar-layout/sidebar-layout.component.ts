@@ -9,5 +9,5 @@ import { RoutePath } from "../../app.routes";
     standalone: true,
 })
 export class SidebarLayoutComponent {
-    @Input() activePage!: RoutePath;
+    @Input() activePage!: string;
 }

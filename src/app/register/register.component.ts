@@ -55,4 +55,3 @@ export class RegisterComponent {
         this.showPassword = !this.showPassword;
     }
 }
-

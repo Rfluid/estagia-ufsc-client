@@ -19,6 +19,7 @@ export class StudentControllerService extends MainServerControllerService {
     }
 
     async updateMe(payload: UpdateStudentModel): Promise<StudentFields> {
-        return (await this.requestWithoutWorkspace<StudentFields>("put", "", { data: payload })).data;
+        return (await this.requestWithoutWorkspace<StudentFields>("put", "", { data: payload }))
+            .data;
     }
 }

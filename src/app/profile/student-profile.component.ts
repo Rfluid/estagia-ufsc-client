@@ -3,16 +3,19 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { StudentStoreService } from "../../core/student/store/student-store.service";
 import { PreferenceStoreService } from "../../core/preference/store/preference-store.service";
+import { RoutePath } from "../app.routes";
+import { SidebarLayoutComponent } from "../common/sidebar-layout/sidebar-layout.component";
 
 @Component({
     selector: "app-student-profile",
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, SidebarLayoutComponent],
     templateUrl: "./student-profile.component.html",
 })
 export class StudentProfileComponent implements OnInit {
     studentStore = inject(StudentStoreService);
     preferenceStore = inject(PreferenceStoreService);
+    readonly RoutePath = RoutePath;
 
     name = "";
     course = "";
@@ -38,7 +41,11 @@ export class StudentProfileComponent implements OnInit {
         this.successMessage = "";
         this.errorMessage = "";
         try {
-            await this.studentStore.updateMe({ name: this.name, course: this.course, bio: this.bio });
+            await this.studentStore.updateMe({
+                name: this.name,
+                course: this.course,
+                bio: this.bio,
+            });
             this.successMessage = "Profile updated successfully.";
         } catch {
             this.errorMessage = "Failed to update profile.";

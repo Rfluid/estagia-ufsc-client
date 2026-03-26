@@ -19,4 +19,3 @@ export enum ServerEndpoints {
     sessions = "sessions",
     messages = "messages",
 }
-

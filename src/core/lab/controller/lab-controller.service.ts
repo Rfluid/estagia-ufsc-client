@@ -20,7 +20,9 @@ export class LabControllerService extends MainServerControllerService {
 
     async updateMe(payload: UpdateLabModel): Promise<LabFields> {
         return (
-            await this.requestWithoutWorkspace<LabFields>("put", ServerEndpoints.me, { data: payload })
+            await this.requestWithoutWorkspace<LabFields>("put", ServerEndpoints.me, {
+                data: payload,
+            })
         ).data;
     }
 

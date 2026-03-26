@@ -1,4 +1,3 @@
-
 import { EnvironmentConfig } from "./config.model";
 
 export const environment: EnvironmentConfig = {
