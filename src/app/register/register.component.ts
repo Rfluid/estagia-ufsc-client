@@ -18,11 +18,11 @@ export class RegisterComponent {
     email = "";
     password = "";
     confirmPassword = "";
+    role: "student" | "lab" = "student";
     isLoading = false;
     errorMessage = "";
     successMessage = "";
     showPassword = false;
-    acceptedTerms = false;
 
     async register(): Promise<void> {
         if (this.password !== this.confirmPassword) {
@@ -36,6 +36,7 @@ export class RegisterComponent {
                 name: this.name,
                 email: this.email,
                 password: this.password,
+                role: this.role,
             });
             this.successMessage =
                 result.message || "Registration successful. Please check your email to verify.";
@@ -54,3 +55,4 @@ export class RegisterComponent {
         this.showPassword = !this.showPassword;
     }
 }
+

@@ -21,8 +21,9 @@ export class AuthControllerService {
         name: string;
         email: string;
         password: string;
-    }): Promise<{ message: string }> {
-        return (await this.http.post<{ message: string }>(ServerEndpoints.register, data)).data;
+        role: "student" | "lab";
+    }): Promise<{ message: string; user_id: string }> {
+        return (await this.http.post<{ message: string; user_id: string }>(ServerEndpoints.register, data)).data;
     }
 
     async verifyEmail(token: string): Promise<{ message: string }> {
@@ -56,5 +57,17 @@ export class AuthControllerService {
                 email,
             })
         ).data;
+    }
+
+    /** Decode the JWT payload and return the `role` claim ('student' | 'lab' | null). */
+    getRole(): "student" | "lab" | null {
+        try {
+            const token = localStorage.getItem("accessToken");
+            if (!token) return null;
+            const payload = JSON.parse(atob(token.split(".")[1]));
+            return payload.role ?? null;
+        } catch {
+            return null;
+        }
     }
 }

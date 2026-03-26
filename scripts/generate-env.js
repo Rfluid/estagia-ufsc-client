@@ -16,6 +16,7 @@ const envLines = [
     ``,
     `    mainServerUrl: "${process.env.MAIN_SERVER_URL}",`,
     `    mainServerSecurity: ${process.env.MAIN_SERVER_SECURITY == "true"},`,
+    `    agentUrl: "${process.env.AGENT_URL || "http://localhost:8001"}",`,
 ];
 
 if (hasEnv("AUTOMATION_SERVER_URL")) {
@@ -28,7 +29,7 @@ if (hasEnv("AUTOMATION_SERVER_SECURITY")) {
 }
 
 envLines.push(
-    `    appTitle: "${process.env.APP_TITLE || "angular-base-template"}",`,
+    `    appTitle: "${process.env.APP_TITLE || "EstagIA UFSC"}",`,
     ``,
     `    webSocketBasePingInterval: ${process.env.WEBSOCKET_BASE_PING_INTERVAL || 30000},`,
 );

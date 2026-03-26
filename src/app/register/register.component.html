@@ -53,6 +53,42 @@
             </div>
 
             <div class="mb-4">
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" i18n
+                    >Account type</label
+                >
+                <div class="flex overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
+                    <button
+                        type="button"
+                        class="flex-1 py-2.5 text-sm font-medium transition-colors"
+                        [class.bg-blue-600]="role === 'student'"
+                        [class.text-white]="role === 'student'"
+                        [class.bg-white]="role !== 'student'"
+                        [class.text-slate-700]="role !== 'student'"
+                        [class.dark:bg-slate-700]="role !== 'student'"
+                        [class.dark:text-slate-300]="role !== 'student'"
+                        (click)="role = 'student'"
+                        i18n
+                    >
+                        Student
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 py-2.5 text-sm font-medium transition-colors"
+                        [class.bg-blue-600]="role === 'lab'"
+                        [class.text-white]="role === 'lab'"
+                        [class.bg-white]="role !== 'lab'"
+                        [class.text-slate-700]="role !== 'lab'"
+                        [class.dark:bg-slate-700]="role !== 'lab'"
+                        [class.dark:text-slate-300]="role !== 'lab'"
+                        (click)="role = 'lab'"
+                        i18n
+                    >
+                        Lab
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4">
                 <label
                     for="reg-email"
                     class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"

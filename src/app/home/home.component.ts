@@ -1,20 +1,26 @@
 import { Component, inject, OnInit } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { SidebarLayoutComponent } from "../common/sidebar-layout/sidebar-layout.component";
+import { Router } from "@angular/router";
+import { AuthControllerService } from "../../core/auth/controller/auth-controller.service";
 import { RoutePath } from "../app.routes";
-import { ExampleStoreService } from "../../core/example/store/example-store.service";
 
 @Component({
     selector: "app-home",
-    imports: [CommonModule, SidebarLayoutComponent],
-    templateUrl: "./home.component.html",
+    imports: [],
+    template: ``,
     standalone: true,
 })
 export class HomeComponent implements OnInit {
-    readonly RoutePath = RoutePath;
-    exampleStore = inject(ExampleStoreService);
+    private router = inject(Router);
+    private authController = inject(AuthControllerService);
 
     ngOnInit(): void {
-        this.exampleStore.get(true);
+        const role = this.authController.getRole();
+        if (role === "lab") {
+            this.router.navigate([`/${RoutePath.lab}`]);
+        } else {
+            // Default to chat (student) for all non-lab authenticated users
+            this.router.navigate([`/${RoutePath.chat}`]);
+        }
     }
 }
+

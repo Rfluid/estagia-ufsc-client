@@ -4,8 +4,6 @@ export enum ServerEndpoints {
     token = "token",
     me = "me",
     resetPassword = "reset-password",
-    content = "content",
-    like = "like",
 
     auth = "auth",
     register = "register",
@@ -13,6 +11,12 @@ export enum ServerEndpoints {
     forgot_password = "forgot-password",
     resend_verification = "resend-verification",
 
-    // Example domain — replace or extend with your own
-    example = "example",
+    // EstagIA domains
+    students = "students",
+    labs = "labs",
+    opportunities = "opportunities",
+    preferences = "preferences",
+    sessions = "sessions",
+    messages = "messages",
 }
+
