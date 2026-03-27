@@ -16,6 +16,7 @@ export enum ServerEndpoints {
     labs = "labs",
     opportunities = "opportunities",
     preferences = "preferences",
+    favorites = "favorites",
     sessions = "sessions",
     messages = "messages",
 }

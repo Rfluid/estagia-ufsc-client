@@ -23,11 +23,6 @@ interface ChatMessage extends Partial<MessageFields> {
     isPending?: boolean;
 }
 
-interface ToolCallStatus {
-    tool: string;
-    active: boolean;
-}
-
 const SUGGESTED_MESSAGES = [
     "Find me internships in computer vision",
     "What labs are doing machine learning research?",
@@ -56,7 +51,7 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
     inputText = "";
     isGenerating = false;
     errorMessage = "";
-    activeToolCall: ToolCallStatus | null = null;
+    thoughtMessage = "";
     readonly suggestedMessages = SUGGESTED_MESSAGES;
 
     private observer?: IntersectionObserver;
@@ -133,17 +128,17 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
             this.messages = this.messages.filter(m => m !== assistantMsg);
         } finally {
             assistantMsg.isPending = false;
-            this.activeToolCall = null;
+            this.thoughtMessage = "";
             this.isGenerating = false;
         }
     }
 
     private handleEvent(event: AgentEvent, assistantMsg: ChatMessage): void {
         if (event.type === "token" && event.content) {
+            this.thoughtMessage = "";
             assistantMsg.content += event.content;
-        } else if (event.type === "tool_call" && event.tool) {
-            this.activeToolCall = { tool: event.tool, active: event.status === "start" };
-            if (event.status === "end") this.activeToolCall = null;
+        } else if (event.type === "thought" && event.content) {
+            this.thoughtMessage = event.content;
         }
     }
 

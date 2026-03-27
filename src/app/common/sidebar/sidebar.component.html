@@ -144,7 +144,7 @@
                 </a>
             }
 
-            <!-- Opportunities -->
+            <!-- Favorite Opportunities -->
             <a
                 [routerLink]="['/', RoutePath.opportunities]"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
@@ -156,13 +156,13 @@
                     'justify-center': collapsed,
                 }"
             >
-                <span class="material-icons-outlined text-xl">work_outline</span>
+                <span class="material-icons-outlined text-xl">work</span>
                 @if (!collapsed) {
-                    <span i18n>Opportunities</span>
+                    <span i18n>Favorite Opportunities</span>
                 }
             </a>
 
-            <!-- Labs -->
+            <!-- Favorite Labs -->
             <a
                 [routerLink]="['/', RoutePath.labs]"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
@@ -176,7 +176,7 @@
             >
                 <span class="material-icons-outlined text-xl">science</span>
                 @if (!collapsed) {
-                    <span i18n>Labs</span>
+                    <span i18n>Favorite Labs</span>
                 }
             </a>
 

@@ -62,13 +62,13 @@
             </div>
         }
 
-        <!-- Tool call indicator -->
-        @if (activeToolCall?.active) {
+        <!-- Thought indicator -->
+        @if (thoughtMessage) {
             <div class="mb-4 flex items-center gap-2 text-xs text-slate-400">
                 <div
                     class="h-3 w-3 animate-spin rounded-full border border-blue-400 border-t-transparent"
                 ></div>
-                <span i18n>Searching...</span>
+                <span>{{ thoughtMessage }}</span>
             </div>
         }
 
