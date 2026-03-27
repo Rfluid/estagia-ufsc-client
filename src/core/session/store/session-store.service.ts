@@ -54,4 +54,10 @@ export class SessionStoreService {
             this.isLoading = false;
         }
     }
+
+    updateName(id: string, name: string): void {
+        const session = this.items.find(s => s.id === id);
+        if (session) session.name = name;
+        if (this.current?.id === id) this.current = { ...this.current, name };
+    }
 }

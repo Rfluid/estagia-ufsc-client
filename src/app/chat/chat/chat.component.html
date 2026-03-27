@@ -18,8 +18,12 @@
                 >
             </div>
             <div>
-                <p class="text-sm font-semibold text-slate-900 dark:text-white" i18n>EstagIA</p>
-                <p class="text-xs text-slate-400" i18n>Internship assistant</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                    {{ sessionName || 'New Chat' }}
+                </p>
+                @if (!sessionName) {
+                    <p class="text-xs text-slate-400" i18n>Internship assistant</p>
+                }
             </div>
         </div>
     </div>

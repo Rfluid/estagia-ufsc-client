@@ -52,6 +52,7 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
     isGenerating = false;
     errorMessage = "";
     thoughtMessage = "";
+    sessionName = "";
     readonly suggestedMessages = SUGGESTED_MESSAGES;
 
     private observer?: IntersectionObserver;
@@ -79,6 +80,9 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
             created_at: m.created_at,
             session_id: m.session_id,
         }));
+        // Load session name if already set (e.g. returning to a named session)
+        const session = this.sessionStore.items.find(s => s.id === this.sessionId);
+        if (session?.name) this.sessionName = session.name;
     }
 
     async loadMoreMessages(): Promise<void> {
@@ -139,6 +143,9 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
             assistantMsg.content += event.content;
         } else if (event.type === "thought" && event.content) {
             this.thoughtMessage = event.content;
+        } else if (event.type === "session_name" && event.name) {
+            this.sessionName = event.name;
+            this.sessionStore.updateName(this.sessionId, event.name);
         }
     }
 

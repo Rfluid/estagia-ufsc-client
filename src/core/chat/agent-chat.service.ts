@@ -3,7 +3,7 @@ import { environment } from "../../environments/environment";
 import { AuthService } from "../auth/service/auth.service";
 import { inject } from "@angular/core";
 
-export type AgentEventType = "token" | "thought" | "tool_start" | "tool_end" | "done" | "error";
+export type AgentEventType = "token" | "thought" | "tool_start" | "tool_end" | "done" | "error" | "session_name";
 
 export interface AgentEvent {
     type: AgentEventType;
@@ -11,6 +11,7 @@ export interface AgentEvent {
     tool?: string;
     status?: "start" | "end";
     session_id?: string;
+    name?: string;
 }
 
 @Injectable({
