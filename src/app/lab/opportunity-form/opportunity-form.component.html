@@ -67,14 +67,12 @@
                         class="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
                         (click)="save()"
                         [disabled]="isLoading || !title || !description"
-                        i18n
                     >
-                        {{
-                            isEdit
-                                ? "Save
-                        changes"
-                                : "Create"
-                        }}
+                        @if (isEdit) {
+                            <span i18n>Save changes</span>
+                        } @else {
+                            <span i18n>Create</span>
+                        }
                     </button>
                     <button
                         class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"

@@ -2,6 +2,334 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="es-CL" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="2107380426080326188" datatype="html">
+        <source>Conversations</source>
+        <target state="translated">Conversaciones</target>
+      </trans-unit>
+      <trans-unit id="8561308206078013852" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;material-icons-outlined text-base&quot;&gt;"/>add<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> New chat </source>
+        <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;material-icons-outlined text-base&quot;&gt;"/>add<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Nuevo chat </target>
+      </trans-unit>
+      <trans-unit id="914811358028778023" datatype="html">
+        <source> No conversations yet. Start one! </source>
+        <target state="translated"> Aún no hay conversaciones. Comienza una. </target>
+      </trans-unit>
+      <trans-unit id="7012437767682797223" datatype="html">
+        <source> New Chat </source>
+        <target state="translated"> Nuevo chat </target>
+      </trans-unit>
+      <trans-unit id="8966528450848393290" datatype="html">
+        <source>Internship assistant</source>
+        <target state="translated">Asistente de prácticas</target>
+      </trans-unit>
+      <trans-unit id="86581163973606987" datatype="html">
+        <source> Find your internship </source>
+        <target state="translated"> Encuentra tu práctica </target>
+      </trans-unit>
+      <trans-unit id="8861648295791832579" datatype="html">
+        <source> Ask me anything about internship opportunities. </source>
+        <target state="translated"> Pregúntame lo que sea sobre oportunidades de práctica. </target>
+      </trans-unit>
+      <trans-unit id="2761887009625516671" datatype="html">
+        <source>Message EstagIA...</source>
+        <target state="translated">Escribe a EstagIA...</target>
+      </trans-unit>
+      <trans-unit id="4583357348936688387" datatype="html">
+        <source> Latest Opportunities </source>
+        <target state="translated"> Últimas oportunidades </target>
+      </trans-unit>
+      <trans-unit id="4984438083681103312" datatype="html">
+        <source> No opportunities available. </source>
+        <target state="translated"> No hay oportunidades disponibles. </target>
+      </trans-unit>
+      <trans-unit id="4915431133669985304" datatype="html">
+        <source>Profile</source>
+        <target state="translated">Perfil</target>
+      </trans-unit>
+      <trans-unit id="368381012328092097" datatype="html">
+        <source>Opportunities</source>
+        <target state="translated">Oportunidades</target>
+      </trans-unit>
+      <trans-unit id="721963055036507192" datatype="html">
+        <source>Sessions</source>
+        <target state="translated">Sesiones</target>
+      </trans-unit>
+      <trans-unit id="3322854023988398400" datatype="html">
+        <source> No sessions yet. </source>
+        <target state="translated"> Aún no hay sesiones. </target>
+      </trans-unit>
+      <trans-unit id="3811348573063184984" datatype="html">
+        <source>New Chat</source>
+        <target state="translated">Nuevo chat</target>
+      </trans-unit>
+      <trans-unit id="5368497530896732901" datatype="html">
+        <source>Favorite Opportunities</source>
+        <target state="translated">Oportunidades favoritas</target>
+      </trans-unit>
+      <trans-unit id="3737621944091553349" datatype="html">
+        <source>Favorite Labs</source>
+        <target state="translated">Laboratorios favoritos</target>
+      </trans-unit>
+      <trans-unit id="3797778920049399855" datatype="html">
+        <source>Logout</source>
+        <target state="translated">Cerrar sesión</target>
+      </trans-unit>
+      <trans-unit id="2950516762204674600" datatype="html">
+        <source>Forgot Password</source>
+        <target state="translated">Olvidé mi contraseña</target>
+      </trans-unit>
+      <trans-unit id="3459795747747311888" datatype="html">
+        <source> Enter your email and we&apos;ll send you a reset link. </source>
+        <target state="translated"> Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña. </target>
+      </trans-unit>
+      <trans-unit id="4768749765465246664" datatype="html">
+        <source>Email</source>
+        <target state="translated">Correo electrónico</target>
+      </trans-unit>
+      <trans-unit id="3474162400963655985" datatype="html">
+        <source> Send Reset Link </source>
+        <target state="translated"> Enviar enlace de restablecimiento </target>
+      </trans-unit>
+      <trans-unit id="5856307147839827252" datatype="html">
+        <source> Back to login </source>
+        <target state="translated"> Volver al inicio de sesión </target>
+      </trans-unit>
+      <trans-unit id="6224476854525355038" datatype="html">
+        <source> Open opportunities </source>
+        <target state="translated"> Oportunidades abiertas </target>
+      </trans-unit>
+      <trans-unit id="8599289022184671374" datatype="html">
+        <source> Total opportunities </source>
+        <target state="translated"> Total de oportunidades </target>
+      </trans-unit>
+      <trans-unit id="4457682740072022409" datatype="html">
+        <source>Edit lab profile</source>
+        <target state="translated">Editar perfil del laboratorio</target>
+      </trans-unit>
+      <trans-unit id="1161450178275713875" datatype="html">
+        <source>Manage opportunities</source>
+        <target state="translated">Gestionar oportunidades</target>
+      </trans-unit>
+      <trans-unit id="4108497449224914211" datatype="html">
+        <source>Lab Profile</source>
+        <target state="translated">Perfil del laboratorio</target>
+      </trans-unit>
+      <trans-unit id="8953033926734869941" datatype="html">
+        <source>Name</source>
+        <target state="translated">Nombre</target>
+      </trans-unit>
+      <trans-unit id="4902817035128594900" datatype="html">
+        <source>Description</source>
+        <target state="translated">Descripción</target>
+      </trans-unit>
+      <trans-unit id="5481284030283031915" datatype="html">
+        <source>Website</source>
+        <target state="translated">Sitio web</target>
+      </trans-unit>
+      <trans-unit id="2156730257988465074" datatype="html">
+        <source> Save changes </source>
+        <target state="translated"> Guardar cambios </target>
+      </trans-unit>
+      <trans-unit id="5701618810648052610" datatype="html">
+        <source>Title</source>
+        <target state="translated">Título</target>
+      </trans-unit>
+      <trans-unit id="3914893569563190907" datatype="html">
+        <source>Open for applications</source>
+        <target state="translated">Abierta a postulaciones</target>
+      </trans-unit>
+      <trans-unit id="2330577642930707695" datatype="html">
+        <source> Cancel </source>
+        <target state="translated"> Cancelar </target>
+      </trans-unit>
+      <trans-unit id="3111289348734839154" datatype="html">
+        <source> Opportunities </source>
+        <target state="translated"> Oportunidades </target>
+      </trans-unit>
+      <trans-unit id="1310208370248904604" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;material-icons-outlined text-base&quot;&gt;"/>add<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> New </source>
+        <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;material-icons-outlined text-base&quot;&gt;"/>add<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Nuevo </target>
+      </trans-unit>
+      <trans-unit id="6292774719898306066" datatype="html">
+        <source> No opportunities yet. Create your first one! </source>
+        <target state="translated"> Aún no hay oportunidades. Crea la primera. </target>
+      </trans-unit>
+      <trans-unit id="9062680216403455690" datatype="html">
+        <source>Delete this opportunity?</source>
+        <target state="translated">¿Eliminar esta oportunidad?</target>
+      </trans-unit>
+      <trans-unit id="1476723960264950323" datatype="html">
+        <source> Yes, delete </source>
+        <target state="translated"> Sí, eliminar </target>
+      </trans-unit>
+      <trans-unit id="7585826646011739428" datatype="html">
+        <source>Edit</source>
+        <target state="translated">Editar</target>
+      </trans-unit>
+      <trans-unit id="6660925946511264619" datatype="html">
+        <source> Delete </source>
+        <target state="translated"> Eliminar </target>
+      </trans-unit>
+      <trans-unit id="2941609849886183783" datatype="html">
+        <source> Entre para acessar suas oportunidades </source>
+        <target state="translated"> Inicia sesión para acceder a tus oportunidades </target>
+      </trans-unit>
+      <trans-unit id="5248717555542428023" datatype="html">
+        <source>Username</source>
+        <target state="translated">Usuario</target>
+      </trans-unit>
+      <trans-unit id="1431416938026210429" datatype="html">
+        <source>Password</source>
+        <target state="translated">Contraseña</target>
+      </trans-unit>
+      <trans-unit id="4943998242904350511" datatype="html">
+        <source> Submit </source>
+        <target state="translated"> Ingresar </target>
+      </trans-unit>
+      <trans-unit id="3035570095838445091" datatype="html">
+        <source> Forgot password? </source>
+        <target state="translated"> ¿Olvidaste tu contraseña? </target>
+      </trans-unit>
+      <trans-unit id="5579867071769973287" datatype="html">
+        <source> Create an account </source>
+        <target state="translated"> Crear una cuenta </target>
+      </trans-unit>
+      <trans-unit id="2127032578120864096" datatype="html">
+        <source>My Profile</source>
+        <target state="translated">Mi perfil</target>
+      </trans-unit>
+      <trans-unit id="865121342901149121" datatype="html">
+        <source> Personal information </source>
+        <target state="translated"> Información personal </target>
+      </trans-unit>
+      <trans-unit id="8317457230285174180" datatype="html">
+        <source>Course</source>
+        <target state="translated">Carrera</target>
+      </trans-unit>
+      <trans-unit id="6769219112239702582" datatype="html">
+        <source>Bio</source>
+        <target state="translated">Biografía</target>
+      </trans-unit>
+      <trans-unit id="6358451852069357885" datatype="html">
+        <source> My preferences </source>
+        <target state="translated"> Mis preferencias </target>
+      </trans-unit>
+      <trans-unit id="5333442926448986280" datatype="html">
+        <source> Added through chat. Delete any that no longer apply. </source>
+        <target state="translated"> Agregadas por el chat. Elimina las que ya no correspondan. </target>
+      </trans-unit>
+      <trans-unit id="3894950702316166331" datatype="html">
+        <source>Loading...</source>
+        <target state="translated">Cargando...</target>
+      </trans-unit>
+      <trans-unit id="4226409293365369310" datatype="html">
+        <source> No preferences yet. Ask the assistant to add some! </source>
+        <target state="translated"> Aún no hay preferencias. Pídele al asistente que agregue algunas. </target>
+      </trans-unit>
+      <trans-unit id="3301086086650990787" datatype="html">
+        <source>Register</source>
+        <target state="translated">Regístrate</target>
+      </trans-unit>
+      <trans-unit id="6969445338945867053" datatype="html">
+        <source>Create a new account</source>
+        <target state="translated">Crear una cuenta nueva</target>
+      </trans-unit>
+      <trans-unit id="3136390007668036339" datatype="html">
+        <source> Go to login </source>
+        <target state="translated"> Ir al inicio de sesión </target>
+      </trans-unit>
+      <trans-unit id="5645190583268649317" datatype="html">
+        <source>Account type</source>
+        <target state="translated">Tipo de cuenta</target>
+      </trans-unit>
+      <trans-unit id="365084578579130238" datatype="html">
+        <source> Student </source>
+        <target state="translated"> Estudiante </target>
+      </trans-unit>
+      <trans-unit id="8061950357799861889" datatype="html">
+        <source> Lab </source>
+        <target state="translated"> Laboratorio </target>
+      </trans-unit>
+      <trans-unit id="3241357959735682038" datatype="html">
+        <source>Confirm Password</source>
+        <target state="translated">Confirmar contraseña</target>
+      </trans-unit>
+      <trans-unit id="149974019994124409" datatype="html">
+        <source> Create Account </source>
+        <target state="translated"> Crear cuenta </target>
+      </trans-unit>
+      <trans-unit id="5277739594710154939" datatype="html">
+        <source>Already have an account?</source>
+        <target state="translated">¿Ya tienes una cuenta?</target>
+      </trans-unit>
+      <trans-unit id="5207635742003539443" datatype="html">
+        <source>Sign in</source>
+        <target state="translated">Iniciar sesión</target>
+      </trans-unit>
+      <trans-unit id="6972105223770675605" datatype="html">
+        <source>Reset Password</source>
+        <target state="translated">Restablecer contraseña</target>
+      </trans-unit>
+      <trans-unit id="5563707991210417503" datatype="html">
+        <source>Enter your new password.</source>
+        <target state="translated">Ingresa tu nueva contraseña.</target>
+      </trans-unit>
+      <trans-unit id="7311419017593879929" datatype="html">
+        <source>Go to login</source>
+        <target state="translated">Ir al inicio de sesión</target>
+      </trans-unit>
+      <trans-unit id="1221596867309460035" datatype="html">
+        <source>New Password</source>
+        <target state="translated">Nueva contraseña</target>
+      </trans-unit>
+      <trans-unit id="5273532907254625451" datatype="html">
+        <source> Reset Password </source>
+        <target state="translated"> Restablecer contraseña </target>
+      </trans-unit>
+      <trans-unit id="3488534421383446503" datatype="html">
+        <source> Favorite Labs </source>
+        <target state="translated"> Laboratorios favoritos </target>
+      </trans-unit>
+      <trans-unit id="7169043268557790918" datatype="html">
+        <source> My Favorites </source>
+        <target state="translated"> Mis favoritos </target>
+      </trans-unit>
+      <trans-unit id="8813953398451933739" datatype="html">
+        <source> No favorite labs yet. Ask the chatbot to recommend labs for you! </source>
+        <target state="translated"> Aún no hay laboratorios favoritos. Pídele al chatbot que te recomiende algunos. </target>
+      </trans-unit>
+      <trans-unit id="33149636091572968" datatype="html">
+        <source>Load more</source>
+        <target state="translated">Cargar más</target>
+      </trans-unit>
+      <trans-unit id="5505949427876314764" datatype="html">
+        <source> Favorite Opportunities </source>
+        <target state="translated"> Oportunidades favoritas </target>
+      </trans-unit>
+      <trans-unit id="7822192150561948056" datatype="html">
+        <source> No favorite opportunities yet. Use the carousel above to add some! </source>
+        <target state="translated"> Aún no hay oportunidades favoritas. Usa el carrusel de arriba para agregar algunas. </target>
+      </trans-unit>
+      <trans-unit id="2444695840963435801" datatype="html">
+        <source>Email Verification</source>
+        <target state="translated">Verificación de correo electrónico</target>
+      </trans-unit>
+      <trans-unit id="1122455714077942997" datatype="html">
+        <source>Verifying your email...</source>
+        <target state="translated">Verificando tu correo...</target>
+      </trans-unit>
+      <trans-unit id="7420623990150183817" datatype="html">
+        <source>Back to login</source>
+        <target state="translated">Volver al inicio de sesión</target>
+      </trans-unit>
+      <trans-unit id="7000649363168371045" datatype="html">
+        <source>Save changes</source>
+        <target state="translated">Guardar cambios</target>
+      </trans-unit>
+      <trans-unit id="5674286808255988565" datatype="html">
+        <source>Create</source>
+        <target state="translated">Crear</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
