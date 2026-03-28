@@ -125,7 +125,7 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
         try {
             for await (const event of this.agentChat.sendMessage(this.sessionId, content)) {
                 if (event.type === "error") {
-                    throw new Error(event.detail || "Agent stream error");
+                    throw new Error(event?.name || event?.content || "Agent stream error");
                 }
                 this.handleEvent(event, assistantMsg);
             }
