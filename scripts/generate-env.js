@@ -18,7 +18,6 @@ const envLines = [
     `    mainServerSecurity: ${process.env.MAIN_SERVER_SECURITY == "true"},`,
     `    agentServerUrl: "${process.env.AGENT_SERVER_URL || "localhost:8001"}",`,
     `    agentServerSecurity: ${process.env.AGENT_SERVER_SECURITY == "true"},`,
-    `    appTitle: "${process.env.APP_TITLE || "EstagIA UFSC"}",`,
 ];
 
 if (hasEnv("AUTOMATION_SERVER_URL")) {
