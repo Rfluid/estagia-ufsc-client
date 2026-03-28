@@ -21,9 +21,8 @@ export class FavoriteControllerService extends MainServerControllerService {
         limit?: number;
         offset?: number;
     }): Promise<FavoriteLabFields[]> {
-        return (
-            await this.requestWithoutWorkspace<FavoriteLabFields[]>("get", "labs", { params })
-        ).data;
+        return (await this.requestWithoutWorkspace<FavoriteLabFields[]>("get", "labs", { params }))
+            .data;
     }
 
     async addFavoriteLab(labId: string): Promise<void> {
@@ -39,9 +38,13 @@ export class FavoriteControllerService extends MainServerControllerService {
         offset?: number;
     }): Promise<FavoriteOpportunityFields[]> {
         return (
-            await this.requestWithoutWorkspace<FavoriteOpportunityFields[]>("get", "opportunities", {
-                params,
-            })
+            await this.requestWithoutWorkspace<FavoriteOpportunityFields[]>(
+                "get",
+                "opportunities",
+                {
+                    params,
+                },
+            )
         ).data;
     }
 

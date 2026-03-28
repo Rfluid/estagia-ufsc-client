@@ -39,7 +39,8 @@
     --shadow-elev: 0 24px 60px rgba(6, 11, 22, 0.45);
     --shadow-focus: 0 0 0 3px rgba(26, 95, 171, 0.27);
 
-    --bg-gradient: radial-gradient(circle at 12% 15%, rgba(26, 95, 171, 0.27), transparent 42%),
+    --bg-gradient:
+        radial-gradient(circle at 12% 15%, rgba(26, 95, 171, 0.27), transparent 42%),
         radial-gradient(circle at 88% 82%, rgba(126, 200, 245, 0.16), transparent 38%),
         linear-gradient(145deg, #07191d 0%, #0f2c34 55%, #07191d 100%);
 }

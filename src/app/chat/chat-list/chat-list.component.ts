@@ -1,11 +1,4 @@
-import {
-    Component,
-    OnInit,
-    OnDestroy,
-    inject,
-    ElementRef,
-    ViewChild,
-} from "@angular/core";
+import { Component, OnInit, OnDestroy, inject, ElementRef, ViewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router, RouterModule } from "@angular/router";
 import { SessionStoreService } from "../../../core/session/store/session-store.service";
@@ -38,11 +31,7 @@ export class ChatListComponent implements OnInit, OnDestroy {
     private observer = new IntersectionObserver(
         entries => {
             const entry = entries[0];
-            if (
-                entry.isIntersecting &&
-                this.sessionStore.hasMore &&
-                !this.sessionStore.isLoading
-            ) {
+            if (entry.isIntersecting && this.sessionStore.hasMore && !this.sessionStore.isLoading) {
                 this.sessionStore.get();
             }
         },

@@ -19,7 +19,7 @@
 
     <div
         #scrollContainer
-        class="flex gap-4 overflow-x-auto pb-3 scroll-smooth"
+        class="flex gap-4 overflow-x-auto scroll-smooth pb-3"
         style="scroll-snap-type: x mandatory"
         (scroll)="onScroll()"
     >
@@ -29,9 +29,7 @@
                 style="scroll-snap-align: start"
             >
                 <div class="mb-2 flex items-start justify-between gap-2">
-                    <h3
-                        class="line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white"
-                    >
+                    <h3 class="line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white">
                         {{ opp.title }}
                     </h3>
                     <button
@@ -46,12 +44,8 @@
                         <span
                             class="material-icons-outlined text-lg"
                             [class.text-red-500]="favoriteStore.isOpportunityFavorited(opp.id)"
-                            [class.dark:text-red-400]="
-                                favoriteStore.isOpportunityFavorited(opp.id)
-                            "
-                            [class.text-slate-400]="
-                                !favoriteStore.isOpportunityFavorited(opp.id)
-                            "
+                            [class.dark:text-red-400]="favoriteStore.isOpportunityFavorited(opp.id)"
+                            [class.text-slate-400]="!favoriteStore.isOpportunityFavorited(opp.id)"
                             [class.dark:text-slate-500]="
                                 !favoriteStore.isOpportunityFavorited(opp.id)
                             "

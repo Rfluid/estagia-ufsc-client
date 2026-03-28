@@ -2,15 +2,14 @@
     <div class="brand-auth-card brand-auth-card-login">
         <div class="mb-8 flex items-center justify-between">
             <div>
-                <p class="brand-mono mb-3 text-[11px] uppercase tracking-[0.22em]" style="color: var(--brand-primary)">
+                <p
+                    class="brand-mono mb-3 text-[11px] uppercase tracking-[0.22em]"
+                    style="color: var(--brand-primary)"
+                >
                     Estagia UFSC
                 </p>
-                <h2 class="brand-auth-title" i18n>
-                    Register
-                </h2>
-                <p class="brand-auth-subtitle" i18n>
-                    Create a new account
-                </p>
+                <h2 class="brand-auth-title" i18n>Register</h2>
+                <p class="brand-auth-subtitle" i18n>Create a new account</p>
             </div>
             @if (isLoading) {
                 <div
@@ -22,9 +21,7 @@
 
         @if (successMessage) {
             <div class="brand-alert-success mb-5 rounded-xl px-4 py-3">
-                <span class="text-sm font-medium">{{
-                    successMessage
-                }}</span>
+                <span class="text-sm font-medium">{{ successMessage }}</span>
             </div>
             <a
                 routerLink="/auth/login"
@@ -35,12 +32,7 @@
             </a>
         } @else {
             <div class="mb-4">
-                <label
-                    for="reg-name"
-                    class="brand-auth-label"
-                    i18n
-                    >Name</label
-                >
+                <label for="reg-name" class="brand-auth-label" i18n>Name</label>
                 <input
                     id="reg-name"
                     type="text"
@@ -75,12 +67,7 @@
             </div>
 
             <div class="mb-4">
-                <label
-                    for="reg-email"
-                    class="brand-auth-label"
-                    i18n
-                    >Email</label
-                >
+                <label for="reg-email" class="brand-auth-label" i18n>Email</label>
                 <input
                     id="reg-email"
                     type="email"
@@ -91,12 +78,7 @@
             </div>
 
             <div class="relative mb-4">
-                <label
-                    for="reg-password"
-                    class="brand-auth-label"
-                    i18n
-                    >Password</label
-                >
+                <label for="reg-password" class="brand-auth-label" i18n>Password</label>
                 <input
                     id="reg-password"
                     [type]="showPassword ? 'text' : 'password'"
@@ -116,10 +98,7 @@
             </div>
 
             <div class="mb-6">
-                <label
-                    for="reg-confirm-password"
-                    class="brand-auth-label"
-                    i18n
+                <label for="reg-confirm-password" class="brand-auth-label" i18n
                     >Confirm Password</label
                 >
                 <input
@@ -134,9 +113,7 @@
 
             @if (errorMessage) {
                 <div class="brand-alert-error mb-5 rounded-xl px-4 py-3">
-                    <span class="text-sm font-medium">{{
-                        errorMessage
-                    }}</span>
+                    <span class="text-sm font-medium">{{ errorMessage }}</span>
                 </div>
             }
 
@@ -151,10 +128,7 @@
 
             <p class="mt-4 text-center text-sm" style="color: var(--text-secondary)">
                 <span i18n>Already have an account?</span>
-                <a
-                    routerLink="/auth/login"
-                    class="brand-link-green ml-1 font-medium"
-                    i18n
+                <a routerLink="/auth/login" class="brand-link-green ml-1 font-medium" i18n
                     >Sign in</a
                 >
             </p>

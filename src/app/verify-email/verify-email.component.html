@@ -1,11 +1,12 @@
 <div class="brand-auth-shell">
     <div class="brand-auth-card">
-        <p class="brand-mono mb-3 text-[11px] uppercase tracking-[0.22em]" style="color: var(--brand-primary)">
+        <p
+            class="brand-mono mb-3 text-[11px] uppercase tracking-[0.22em]"
+            style="color: var(--brand-primary)"
+        >
             Estagia UFSC
         </p>
-        <h2 class="brand-auth-title mb-4" i18n>
-            Email Verification
-        </h2>
+        <h2 class="brand-auth-title mb-4" i18n>Email Verification</h2>
 
         @if (isLoading) {
             <div class="flex items-center gap-3">
@@ -21,9 +22,7 @@
 
         @if (successMessage) {
             <div class="brand-alert-success mb-5 rounded-xl px-4 py-3">
-                <span class="text-sm font-medium">{{
-                    successMessage
-                }}</span>
+                <span class="text-sm font-medium">{{ successMessage }}</span>
             </div>
             <a
                 routerLink="/auth/login"
@@ -35,9 +34,7 @@
 
         @if (errorMessage) {
             <div class="brand-alert-error mb-5 rounded-xl px-4 py-3">
-                <span class="text-sm font-medium">{{
-                    errorMessage
-                }}</span>
+                <span class="text-sm font-medium">{{ errorMessage }}</span>
             </div>
             <a
                 routerLink="/auth/login"
