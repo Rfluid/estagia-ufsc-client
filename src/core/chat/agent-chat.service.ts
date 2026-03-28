@@ -9,7 +9,6 @@ export interface AgentEvent {
     type: AgentEventType;
     content?: string;
     tool?: string;
-    status?: "start" | "end";
     session_id?: string;
     name?: string;
 }

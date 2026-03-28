@@ -1,36 +1,34 @@
-<div
-    class="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4 dark:from-slate-900 dark:to-slate-800"
->
-    <div
-        class="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-700 dark:bg-slate-800"
-    >
+<div class="brand-auth-shell brand-auth-shell-flat">
+    <div class="brand-auth-card brand-auth-card-login">
         <div class="mb-8 flex items-center justify-between">
             <div>
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white" i18n>
+                <p class="brand-mono mb-3 text-[11px] uppercase tracking-[0.22em]" style="color: var(--brand-primary)">
+                    Estagia UFSC
+                </p>
+                <h2 class="brand-auth-title" i18n>
                     Register
                 </h2>
-                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400" i18n>
+                <p class="brand-auth-subtitle" i18n>
                     Create a new account
                 </p>
             </div>
             @if (isLoading) {
                 <div
-                    class="h-5 w-5 animate-spin rounded-full border-2 border-blue-600 border-t-transparent dark:border-blue-400 dark:border-t-transparent"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-t-transparent"
+                    style="border-color: var(--brand-primary); border-top-color: transparent"
                 ></div>
             }
         </div>
 
         @if (successMessage) {
-            <div
-                class="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 dark:border-green-800 dark:bg-green-900/30"
-            >
-                <span class="text-sm font-medium text-green-700 dark:text-green-400">{{
+            <div class="brand-alert-success mb-5 rounded-xl px-4 py-3">
+                <span class="text-sm font-medium">{{
                     successMessage
                 }}</span>
             </div>
             <a
                 routerLink="/auth/login"
-                class="block text-center text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                class="brand-link-primary block text-center text-sm font-medium"
                 i18n
             >
                 Go to login
@@ -39,7 +37,7 @@
             <div class="mb-4">
                 <label
                     for="reg-name"
-                    class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    class="brand-auth-label"
                     i18n
                     >Name</label
                 >
@@ -47,27 +45,18 @@
                     id="reg-name"
                     type="text"
                     [(ngModel)]="name"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    class="brand-auth-input w-full rounded-xl border px-4 py-3 text-sm transition-all placeholder:text-sm focus:outline-none"
                     required
                 />
             </div>
 
             <div class="mb-4">
-                <span class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" i18n
-                    >Account type</span
-                >
-                <div
-                    class="flex overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600"
-                >
+                <span class="brand-auth-label" i18n>Account type</span>
+                <div class="brand-segment">
                     <button
                         type="button"
-                        class="flex-1 py-2.5 text-sm font-medium transition-colors"
-                        [class.bg-blue-600]="role === 'student'"
-                        [class.text-white]="role === 'student'"
-                        [class.bg-white]="role !== 'student'"
-                        [class.text-slate-700]="role !== 'student'"
-                        [class.dark:bg-slate-700]="role !== 'student'"
-                        [class.dark:text-slate-300]="role !== 'student'"
+                        class="brand-segment-option"
+                        [class.brand-segment-option-active-green]="role === 'student'"
                         (click)="role = 'student'"
                         i18n
                     >
@@ -75,13 +64,8 @@
                     </button>
                     <button
                         type="button"
-                        class="flex-1 py-2.5 text-sm font-medium transition-colors"
-                        [class.bg-blue-600]="role === 'lab'"
-                        [class.text-white]="role === 'lab'"
-                        [class.bg-white]="role !== 'lab'"
-                        [class.text-slate-700]="role !== 'lab'"
-                        [class.dark:bg-slate-700]="role !== 'lab'"
-                        [class.dark:text-slate-300]="role !== 'lab'"
+                        class="brand-segment-option"
+                        [class.brand-segment-option-active-green]="role === 'lab'"
                         (click)="role = 'lab'"
                         i18n
                     >
@@ -93,7 +77,7 @@
             <div class="mb-4">
                 <label
                     for="reg-email"
-                    class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    class="brand-auth-label"
                     i18n
                     >Email</label
                 >
@@ -101,7 +85,7 @@
                     id="reg-email"
                     type="email"
                     [(ngModel)]="email"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    class="brand-auth-input w-full rounded-xl border px-4 py-3 text-sm transition-all placeholder:text-sm focus:outline-none"
                     required
                 />
             </div>
@@ -109,7 +93,7 @@
             <div class="relative mb-4">
                 <label
                     for="reg-password"
-                    class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    class="brand-auth-label"
                     i18n
                     >Password</label
                 >
@@ -117,12 +101,12 @@
                     id="reg-password"
                     [type]="showPassword ? 'text' : 'password'"
                     [(ngModel)]="password"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 pr-11 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    class="brand-auth-input w-full rounded-xl border px-4 py-3 pr-11 text-sm transition-all placeholder:text-sm focus:outline-none"
                     required
                 />
                 <button
                     type="button"
-                    class="absolute right-3 top-9 text-slate-400 transition-colors hover:text-slate-600 focus:outline-none dark:text-slate-500 dark:hover:text-slate-300"
+                    class="brand-icon-button absolute right-3 top-9 transition-colors focus:outline-none"
                     (click)="togglePasswordVisibility()"
                 >
                     <span class="material-icons-outlined text-xl">
@@ -134,7 +118,7 @@
             <div class="mb-6">
                 <label
                     for="reg-confirm-password"
-                    class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    class="brand-auth-label"
                     i18n
                     >Confirm Password</label
                 >
@@ -142,24 +126,22 @@
                     id="reg-confirm-password"
                     [type]="showPassword ? 'text' : 'password'"
                     [(ngModel)]="confirmPassword"
-                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                    class="brand-auth-input w-full rounded-xl border px-4 py-3 text-sm transition-all placeholder:text-sm focus:outline-none"
                     required
                     (keydown.enter)="register()"
                 />
             </div>
 
             @if (errorMessage) {
-                <div
-                    class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 dark:border-red-800 dark:bg-red-900/30"
-                >
-                    <span class="text-sm font-medium text-red-700 dark:text-red-400">{{
+                <div class="brand-alert-error mb-5 rounded-xl px-4 py-3">
+                    <span class="text-sm font-medium">{{
                         errorMessage
                     }}</span>
                 </div>
             }
 
             <button
-                class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
+                class="brand-cta w-full rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 (click)="register()"
                 [disabled]="isLoading || !name || !email || !password"
                 i18n
@@ -167,11 +149,11 @@
                 Create Account
             </button>
 
-            <p class="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p class="mt-4 text-center text-sm" style="color: var(--text-secondary)">
                 <span i18n>Already have an account?</span>
                 <a
                     routerLink="/auth/login"
-                    class="ml-1 font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                    class="brand-link-green ml-1 font-medium"
                     i18n
                     >Sign in</a
                 >
