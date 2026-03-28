@@ -13,6 +13,7 @@ import { isHttpError } from "../../core/common/model/http-error-shape.model";
 })
 export class RegisterComponent {
     private authController = inject(AuthControllerService);
+    private readonly minPasswordLength = 8;
 
     name = "";
     email = "";
@@ -25,6 +26,11 @@ export class RegisterComponent {
     showPassword = false;
 
     async register(): Promise<void> {
+        if (this.password.length < this.minPasswordLength) {
+            this.errorMessage = `Password must be at least ${this.minPasswordLength} characters.`;
+            return;
+        }
+
         if (this.password !== this.confirmPassword) {
             this.errorMessage = "Passwords do not match.";
             return;

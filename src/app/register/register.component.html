@@ -84,6 +84,7 @@
                     [type]="showPassword ? 'text' : 'password'"
                     [(ngModel)]="password"
                     class="brand-auth-input w-full rounded-xl border px-4 py-3 pr-11 text-sm transition-all placeholder:text-sm focus:outline-none"
+                    minlength="8"
                     required
                 />
                 <button
@@ -95,6 +96,7 @@
                         {{ showPassword ? "visibility_off" : "visibility" }}
                     </span>
                 </button>
+                <p class="mt-2 text-xs" style="color: var(--text-muted)">Minimum 8 characters.</p>
             </div>
 
             <div class="mb-6">
@@ -106,6 +108,7 @@
                     [type]="showPassword ? 'text' : 'password'"
                     [(ngModel)]="confirmPassword"
                     class="brand-auth-input w-full rounded-xl border px-4 py-3 text-sm transition-all placeholder:text-sm focus:outline-none"
+                    minlength="8"
                     required
                     (keydown.enter)="register()"
                 />
@@ -120,7 +123,7 @@
             <button
                 class="brand-cta w-full rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 (click)="register()"
-                [disabled]="isLoading || !name || !email || !password"
+                [disabled]="isLoading || !name || !email || !password || password.length < 8"
                 i18n
             >
                 Create Account
