@@ -125,10 +125,16 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
         try {
             for await (const event of this.agentChat.sendMessage(this.sessionId, content)) {
+                if (event.type === "error") {
+                    throw new Error(event.detail || "Agent stream error");
+                }
                 this.handleEvent(event, assistantMsg);
             }
-        } catch {
-            this.errorMessage = "Failed to get a response. Please try again.";
+        } catch (error) {
+            this.errorMessage =
+                error instanceof Error && error.message
+                    ? error.message
+                    : "Failed to get a response. Please try again.";
             // Remove the pending assistant bubble
             this.messages = this.messages.filter(m => m !== assistantMsg);
         } finally {
@@ -141,9 +147,10 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
     private handleEvent(event: AgentEvent, assistantMsg: ChatMessage): void {
         if (event.type === "token" && event.content) {
             assistantMsg.content += event.content;
-        } else if (event.type === "tool_call" && event.tool) {
-            this.activeToolCall = { tool: event.tool, active: event.status === "start" };
-            if (event.status === "end") this.activeToolCall = null;
+        } else if (event.type === "tool_start" && event.tool) {
+            this.activeToolCall = { tool: event.tool, active: true };
+        } else if (event.type === "tool_end" && event.tool) {
+            this.activeToolCall = null;
         }
     }
 
